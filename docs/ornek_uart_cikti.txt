@@ -1,0 +1,72 @@
+=== STM32 Duman/Sicaklik Alarm Sistemi (PC simulasyonu) ===
+
+--- Normal calisma ---
+[t=   1s] SMOKE raw= 400   9.7% OK      | TEMP raw= 310  24.9C OK      | cnt S:0/3 T:0/3 | STATE=NORMAL cause=- fault=-  [LED=OFF   BUZZER=OFF]
+[t=   2s] SMOKE raw= 400   9.7% OK      | TEMP raw= 310  24.9C OK      | cnt S:0/3 T:0/3 | STATE=NORMAL cause=- fault=-  [LED=OFF   BUZZER=OFF]
+[t=   3s] SMOKE raw= 400   9.7% OK      | TEMP raw= 310  24.9C OK      | cnt S:0/3 T:0/3 | STATE=NORMAL cause=- fault=-  [LED=OFF   BUZZER=OFF]
+[t=   4s] SMOKE raw= 400   9.7% OK      | TEMP raw= 310  24.9C OK      | cnt S:0/3 T:0/3 | STATE=NORMAL cause=- fault=-  [LED=OFF   BUZZER=OFF]
+[t=   5s] SMOKE raw= 400   9.7% OK      | TEMP raw= 310  24.9C OK      | cnt S:0/3 T:0/3 | STATE=NORMAL cause=- fault=-  [LED=OFF   BUZZER=OFF]
+
+--- Kisa duman sicramasi (2 olcum) -> alarm YOK ---
+[t=   6s] SMOKE raw=1800  43.9% OK      | TEMP raw= 310  24.9C OK      | cnt S:1/3 T:0/3 | STATE=NORMAL cause=- fault=-  [LED=OFF   BUZZER=OFF]
+[t=   7s] SMOKE raw=1800  43.9% OK      | TEMP raw= 310  24.9C OK      | cnt S:2/3 T:0/3 | STATE=NORMAL cause=- fault=-  [LED=OFF   BUZZER=OFF]
+
+--- Normal ---
+[t=   8s] SMOKE raw= 400   9.7% OK      | TEMP raw= 310  24.9C OK      | cnt S:0/3 T:0/3 | STATE=NORMAL cause=- fault=-  [LED=OFF   BUZZER=OFF]
+[t=   9s] SMOKE raw= 400   9.7% OK      | TEMP raw= 310  24.9C OK      | cnt S:0/3 T:0/3 | STATE=NORMAL cause=- fault=-  [LED=OFF   BUZZER=OFF]
+[t=  10s] SMOKE raw= 400   9.7% OK      | TEMP raw= 310  24.9C OK      | cnt S:0/3 T:0/3 | STATE=NORMAL cause=- fault=-  [LED=OFF   BUZZER=OFF]
+
+--- Surekli duman -> 3. olcumde ALARM ---
+[t=  11s] SMOKE raw=1800  43.9% OK      | TEMP raw= 310  24.9C OK      | cnt S:1/3 T:0/3 | STATE=NORMAL cause=- fault=-  [LED=OFF   BUZZER=OFF]
+[t=  12s] SMOKE raw=1800  43.9% OK      | TEMP raw= 310  24.9C OK      | cnt S:2/3 T:0/3 | STATE=NORMAL cause=- fault=-  [LED=OFF   BUZZER=OFF]
+[t=  13s] SMOKE raw=1800  43.9% OK      | TEMP raw= 310  24.9C OK      | cnt S:3/3 T:0/3 | STATE=ALARM  cause=SMOKE fault=-  [LED=ON    BUZZER=ON ]
+>>> DURUM DEGISTI: NORMAL -> ALARM
+[t=  14s] SMOKE raw=1800  43.9% OK      | TEMP raw= 310  24.9C OK      | cnt S:3/3 T:0/3 | STATE=ALARM  cause=SMOKE fault=-  [LED=ON    BUZZER=ON ]
+[t=  15s] SMOKE raw=1800  43.9% OK      | TEMP raw= 310  24.9C OK      | cnt S:3/3 T:0/3 | STATE=ALARM  cause=SMOKE fault=-  [LED=ON    BUZZER=ON ]
+
+--- Duman suruyor + buton -> reset REDDEDILIR ---
+[t=  16s] SMOKE raw=1800  43.9% OK      | TEMP raw= 310  24.9C OK      | cnt S:3/3 T:0/3 | STATE=ALARM  cause=SMOKE fault=-  [LED=ON    BUZZER=ON ]
+[t=  17s] SMOKE raw=1800  43.9% OK      | TEMP raw= 310  24.9C OK      | cnt S:3/3 T:0/3 | STATE=ALARM  cause=SMOKE fault=-  [LED=ON    BUZZER=ON ]
+>>> RESET [SIM]: REJECTED (alarm kosulu devam ediyor) | STATE=ALARM
+
+--- Duman dustu + buton -> reset KABUL ---
+[t=  18s] SMOKE raw= 500  12.2% OK      | TEMP raw= 310  24.9C OK      | cnt S:0/3 T:0/3 | STATE=ALARM  cause=SMOKE fault=-  [LED=ON    BUZZER=ON ]
+[t=  19s] SMOKE raw= 500  12.2% OK      | TEMP raw= 310  24.9C OK      | cnt S:0/3 T:0/3 | STATE=ALARM  cause=SMOKE fault=-  [LED=ON    BUZZER=ON ]
+[t=  20s] SMOKE raw= 500  12.2% OK      | TEMP raw= 310  24.9C OK      | cnt S:0/3 T:0/3 | STATE=ALARM  cause=SMOKE fault=-  [LED=ON    BUZZER=ON ]
+>>> RESET [SIM]: ACCEPTED (alarm temizlendi) | STATE=NORMAL
+>>> DURUM DEGISTI: ALARM -> NORMAL
+
+--- Normal ---
+[t=  21s] SMOKE raw= 400   9.7% OK      | TEMP raw= 310  24.9C OK      | cnt S:0/3 T:0/3 | STATE=NORMAL cause=- fault=-  [LED=OFF   BUZZER=OFF]
+[t=  22s] SMOKE raw= 400   9.7% OK      | TEMP raw= 310  24.9C OK      | cnt S:0/3 T:0/3 | STATE=NORMAL cause=- fault=-  [LED=OFF   BUZZER=OFF]
+[t=  23s] SMOKE raw= 400   9.7% OK      | TEMP raw= 310  24.9C OK      | cnt S:0/3 T:0/3 | STATE=NORMAL cause=- fault=-  [LED=OFF   BUZZER=OFF]
+
+--- Sicaklik sensoru koptu -> FAULT ---
+[t=  24s] SMOKE raw= 400   9.7% OK      | TEMP raw=   0   0.0C OPEN    | cnt S:0/3 T:0/3 | STATE=NORMAL cause=- fault=-  [LED=OFF   BUZZER=OFF]
+[t=  25s] SMOKE raw= 400   9.7% OK      | TEMP raw=   0   0.0C OPEN    | cnt S:0/3 T:0/3 | STATE=FAULT  cause=- fault=TEMP  [LED=BLINK BUZZER=OFF]
+>>> DURUM DEGISTI: NORMAL -> FAULT
+[t=  26s] SMOKE raw= 400   9.7% OK      | TEMP raw=   0   0.0C OPEN    | cnt S:0/3 T:0/3 | STATE=FAULT  cause=- fault=TEMP  [LED=blink BUZZER=OFF]
+
+--- Sensor geri geldi -> NORMAL ---
+[t=  27s] SMOKE raw= 400   9.7% OK      | TEMP raw= 310  24.9C OK      | cnt S:0/3 T:0/3 | STATE=FAULT  cause=- fault=TEMP  [LED=BLINK BUZZER=OFF]
+[t=  28s] SMOKE raw= 400   9.7% OK      | TEMP raw= 310  24.9C OK      | cnt S:0/3 T:0/3 | STATE=NORMAL cause=- fault=-  [LED=OFF   BUZZER=OFF]
+>>> DURUM DEGISTI: FAULT -> NORMAL
+[t=  29s] SMOKE raw= 400   9.7% OK      | TEMP raw= 310  24.9C OK      | cnt S:0/3 T:0/3 | STATE=NORMAL cause=- fault=-  [LED=OFF   BUZZER=OFF]
+
+--- Sicaklik yukseliyor -> ALARM ---
+[t=  30s] SMOKE raw= 400   9.7% OK      | TEMP raw= 750  60.4C OK      | cnt S:0/3 T:1/3 | STATE=NORMAL cause=- fault=-  [LED=OFF   BUZZER=OFF]
+[t=  31s] SMOKE raw= 400   9.7% OK      | TEMP raw= 750  60.4C OK      | cnt S:0/3 T:2/3 | STATE=NORMAL cause=- fault=-  [LED=OFF   BUZZER=OFF]
+[t=  32s] SMOKE raw= 400   9.7% OK      | TEMP raw= 750  60.4C OK      | cnt S:0/3 T:3/3 | STATE=ALARM  cause=TEMP fault=-  [LED=ON    BUZZER=ON ]
+>>> DURUM DEGISTI: NORMAL -> ALARM
+[t=  33s] SMOKE raw= 400   9.7% OK      | TEMP raw= 750  60.4C OK      | cnt S:0/3 T:3/3 | STATE=ALARM  cause=TEMP fault=-  [LED=ON    BUZZER=ON ]
+
+--- Sicaklik normal + buton -> reset KABUL ---
+[t=  34s] SMOKE raw= 400   9.7% OK      | TEMP raw= 310  24.9C OK      | cnt S:0/3 T:0/3 | STATE=ALARM  cause=TEMP fault=-  [LED=ON    BUZZER=ON ]
+[t=  35s] SMOKE raw= 400   9.7% OK      | TEMP raw= 310  24.9C OK      | cnt S:0/3 T:0/3 | STATE=ALARM  cause=TEMP fault=-  [LED=ON    BUZZER=ON ]
+>>> RESET [SIM]: ACCEPTED (alarm temizlendi) | STATE=NORMAL
+>>> DURUM DEGISTI: ALARM -> NORMAL
+
+--- Normal ---
+[t=  36s] SMOKE raw= 400   9.7% OK      | TEMP raw= 310  24.9C OK      | cnt S:0/3 T:0/3 | STATE=NORMAL cause=- fault=-  [LED=OFF   BUZZER=OFF]
+[t=  37s] SMOKE raw= 400   9.7% OK      | TEMP raw= 310  24.9C OK      | cnt S:0/3 T:0/3 | STATE=NORMAL cause=- fault=-  [LED=OFF   BUZZER=OFF]
+[t=  38s] SMOKE raw= 400   9.7% OK      | TEMP raw= 310  24.9C OK      | cnt S:0/3 T:0/3 | STATE=NORMAL cause=- fault=-  [LED=OFF   BUZZER=OFF]

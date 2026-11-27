@@ -1,0 +1,6 @@
+build/
+Drivers/
+tests/test_alarm_logic
+tests/host_sim
+*.o
+*.d
